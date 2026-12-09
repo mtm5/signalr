@@ -141,8 +141,8 @@ func NewHTTPConnection(ctx context.Context, connCtx context.Context, address str
 	var conn Connection
 	switch {
 	case httpConn.hasTransport(TransportWebTransports) && negotiateResponse.hasTransport(TransportWebTransports):
-		var d webtransport.Dialer
-		_, wtConn, err := d.Dial(ctx, reqURL.String(), req.Header)
+		var t webtransport.Transport
+		_, wtConn, err := t.Dial(ctx, reqURL.String(), req.Header)
 		if err != nil {
 			return nil, err
 		}
